@@ -1,6 +1,6 @@
 ---
 name: lanhu-ip-ui-handoff
-description: Use when restoring a UI reference or IP model sheet as a layered Figma, MasterGo, or Photoshop design, preparing a 蓝湖 handoff, or continuing an existing cutout revision. Also use for 切图、拆层、按原图还原、修杂边、白边、色晕、局部改稿 and matching character details or selection states.
+description: Use when restoring a UI reference or IP model sheet as a layered Figma, MasterGo, or Photoshop design, preparing a 蓝湖 handoff, incorporating assets made by external image models, or continuing an existing cutout revision. Also use for 切图、拆层、按原图还原、修杂边、白边、色晕、局部改稿 and matching character details or selection states.
 ---
 
 # 切图skill
@@ -13,6 +13,10 @@ description: Use when restoring a UI reference or IP model sheet as a layered Fi
 - **每张切图过净边检查。** 在原件和最终倍率上扫描疑点，再在白底、深底、棋盘格和实际 UI 底色上逐件目检。发现白边、色晕、残影或裁切错误就先修源素材，并复验设计稿、预览和最终切图。原图有意保留的描边、阴影和抗锯齿也一起核对。
 
 **从新聊天接着做**时，先按用户提供的项目路径、交付说明或设计链接，找回上次确认的参考图、源稿和本轮范围。用确认记录认定基准版本，文件日期只作线索。项目内的现有材料足够就继续。关键参考只存在于旧聊天且当前不可访问时，沿已有证据完成可继续的部分，并指出缺哪张参考或哪个源稿。交付迭代稿时更新现有 [交付说明](references/handoff.md#续改记录)，让下一轮能从文件恢复上下文。
+
+## 使用外部生图工具
+
+使用用户指定的图像工具，或接收用户已导出的 PNG。支持读取 Skill 并运行脚本的 Agent 可以接管后续步骤。只用生图网页时，可以手动导出素材，再用本地脚本或设计编辑器完成分层交付。按 [外部生图与素材回填](references/asset-production.md#外部生图与素材回填) 准备参考、单件出图、去底和原位组装。模型输出继续执行原图对照、净边检查、修正和复验。缺少生图工具时可以先整理素材清单、提示词和现有素材，并写明哪些文件还待补齐。
 
 ## 制作、审查、修正、交付
 

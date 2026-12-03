@@ -1,4 +1,0 @@
-interface:
-  display_name: "切图skill"
-  short_description: "按原图还原 UI，逐件检查切图净边，交付 Figma 或蓝湖分层稿"
-  default_prompt: "用 $lanhu-ip-ui-handoff 按确认的原图还原并拆层。做完初稿后审查差异和杂边，修正并复验后输出可编辑设计稿。"

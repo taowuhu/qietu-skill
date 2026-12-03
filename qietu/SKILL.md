@@ -1,5 +1,5 @@
 ---
-name: lanhu-ip-ui-handoff
+name: qietu
 description: Use when restoring a UI reference or IP model sheet as a layered Figma, MasterGo, or Photoshop design, preparing a 蓝湖 handoff, incorporating assets made by external image models, or continuing an existing cutout revision. Also use for 切图、拆层、按原图还原、修杂边、白边、色晕、局部改稿 and matching character details or selection states.
 ---
 

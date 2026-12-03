@@ -17,7 +17,7 @@
 
 可以用自己熟悉的生图工具出素材，再让支持 Agent Skills 的 Agent 执行后半段，也可以自己运行本地脚本。
 
-- **用其他 Agent。** 下载完整的 `lanhu-ip-ui-handoff/` 文件夹。Claude Code 可把它放到项目的 `.claude/skills/`，通过 `/lanhu-ip-ui-handoff` 调用。也可以让支持读取本地文件和执行命令的 Agent 直接读 `SKILL.md`，附上参考图、已生成的 PNG 和项目路径。
+- **用其他 Agent。** 下载完整的 `qietu/` 文件夹。Claude Code 可把它放到项目的 `.claude/skills/`，通过 `/qietu` 调用。也可以让支持读取本地文件和执行命令的 Agent 直接读 `SKILL.md`，附上参考图、已生成的 PNG 和项目路径。
 - **只用生图工具。** 在支持参考图编辑的工具中提供现有 UI 图和 IP 设定，按层导出单件 PNG。没有 Agent 时可以手动写图层清单并运行下方命令，或在设计编辑器里按坐标组装。
 
 ### 从外部出图到交付
@@ -28,7 +28,7 @@
 4. **按原图审查并修改。** 初稿预览和原图同尺寸并排，必要时叠图。检查比例、位置、字形、角色细节、颜色、状态和边缘。修源素材或图层，重新导出受影响的文件，再复验原图差异和最终尺寸下的杂边。
 5. **交付同一最终版。** 提供分层 Sketch、透明 PNG、坐标表和预览，按需生成 PSD。Sketch 可导入 Figma 或 MasterGo，线上交付按目标平台操作并核对。
 
-对照 [外部出图提示示例和回填细节](lanhu-ip-ui-handoff/references/asset-production.md#外部生图与素材回填)。
+对照 [外部出图提示示例和回填细节](qietu/references/asset-production.md#外部生图与素材回填)。
 
 ## 换聊天继续做同一稿
 
@@ -48,25 +48,30 @@ Figma 和蓝湖可以共用一份素材与坐标。角色、品牌图等光栅�
 
 ## 安装到 Codex
 
-下载或克隆仓库，将完整的 `lanhu-ip-ui-handoff/` 文件夹复制到个人的 `~/.agents/skills/`，或复制到目标项目的 `.agents/skills/`。Windows 下的 `~` 指用户目录。安装后的文件位置例如 `.agents/skills/lanhu-ip-ui-handoff/SKILL.md`。在 Codex 中选择「切图skill」或输入 `$lanhu-ip-ui-handoff`。若列表未刷新，重启 Codex。也可以用内置 `$skill-installer` 安装，给它仓库链接和仓库内的 `lanhu-ip-ui-handoff` 路径。[Codex Skill 官方说明](https://learn.chatgpt.com/docs/build-skills)
+下载或克隆仓库，将完整的 `qietu/` 文件夹复制到个人的 `~/.agents/skills/`，或复制到目标项目的 `.agents/skills/`。Windows 下的 `~` 指用户目录。安装后的文件位置例如 `.agents/skills/qietu/SKILL.md`。在 Codex 中选择「切图skill」或输入 `$qietu`。若列表未刷新，重启 Codex。也可以在 Codex 聊天里直接发送下面这条消息。
+
+```text
+$skill-installer 请安装 https://github.com/taowuhu/qietu-skill/tree/main/qietu
+```
+[Codex Skill 官方说明](https://learn.chatgpt.com/docs/build-skills)
 
 ## 使用示例
 
 **从参考图开始**
 
-> 用 $lanhu-ip-ui-handoff 按我提供的界面参考和角色设定制作 750×1580 的分层设计。角色、底框、图标、普通文字和选中态独立。交付 1× 透明切图、坐标表和可导入 Figma 的 Sketch，并核对浅底和深底下的杂边。
+> 用 $qietu 按我提供的界面参考和角色设定制作 750×1580 的分层设计。角色、底框、图标、普通文字和选中态独立。交付 1× 透明切图、坐标表和可导入 Figma 的 Sketch，并核对浅底和深底下的杂边。
 
 **改已有页面**
 
-> 用 $lanhu-ip-ui-handoff 在已有可编辑稿里只替换三个奖励图标，保留原坐标、尺寸和其他图层。输出替换后的 1× 透明 PNG、预览和源稿，检查旧底残影与半透明白边。
+> 用 $qietu 在已有可编辑稿里只替换三个奖励图标，保留原坐标、尺寸和其他图层。输出替换后的 1× 透明 PNG、预览和源稿，检查旧底残影与半透明白边。
 
 **同时交付到两个平台**
 
-> 用 $lanhu-ip-ui-handoff 将同一版画板交付给 Figma 和蓝湖。使用我提供的目标链接和项目，核对普通文字、默认状态和最终切图，再给我两边的版本信息。
+> 用 $qietu 将同一版画板交付给 Figma 和蓝湖。使用我提供的目标链接和项目，核对普通文字、默认状态和最终切图，再给我两边的版本信息。
 
 ## 本地脚本
 
-脚本读本地 PNG 和图层清单。素材可以来自任意生图工具或用户提供的原件。运行 Python 脚本需要 Python 3.10+ 和 Pillow，可用 `python -m pip install Pillow` 安装。PSD 需要 Node.js 及可解析的 `ag-psd`、`pngjs`。以下是单个图层的最小清单。将它保存为 `design.json`，把整理好的 PNG 放到清单所在目录下的 `assets/icon.png`。X、Y 指 PNG 左上角在画板上的位置。源素材为 1× 时使用 1× 坐标，为 2× 时将画板逻辑坐标乘 2。完整的分组、状态和文字示例见 [图层清单规格](lanhu-ip-ui-handoff/references/handoff.md)。
+脚本读本地 PNG 和图层清单。素材可以来自任意生图工具或用户提供的原件。运行 Python 脚本需要 Python 3.10+ 和 Pillow，可用 `python -m pip install Pillow` 安装。PSD 需要 Node.js 及可解析的 `ag-psd`、`pngjs`。以下是单个图层的最小清单。将它保存为 `design.json`，把整理好的 PNG 放到清单所在目录下的 `assets/icon.png`。X、Y 指 PNG 左上角在画板上的位置。源素材为 1× 时使用 1× 坐标，为 2× 时将画板逻辑坐标乘 2。完整的分组、状态和文字示例见 [图层清单规格](qietu/references/handoff.md)。
 
 ```json
 {
@@ -96,4 +101,4 @@ node scripts/psd.cjs design.json output/preview.png output/design.psd
 - `handoff.py sketch` 生成分层 Sketch，`--visual-review` 附加用于视觉对照的一页。坐标和图层结构由清单决定。
 - `psd.cjs` 用同一份清单和预览生成分层 PSD。
 
-查看 [图层清单与打包规格](lanhu-ip-ui-handoff/references/handoff.md)、[素材重制与净边验收](lanhu-ip-ui-handoff/references/asset-production.md) 和 [Figma 交付流程](lanhu-ip-ui-handoff/references/figma.md)。
+查看 [图层清单与打包规格](qietu/references/handoff.md)、[素材重制与净边验收](qietu/references/asset-production.md) 和 [Figma 交付流程](qietu/references/figma.md)。
